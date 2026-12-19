@@ -1,0 +1,20 @@
+diff --git a/drivers/pci/rebar.c b/drivers/pci/rebar.c
+index 000000000000..000000000000 100644
+--- a/drivers/pci/rebar.c
++++ b/drivers/pci/rebar.c
+@@ -117,8 +117,12 @@ u64 pci_rebar_get_possible_sizes(struct pci_dev *pdev, int bar)
+ 	pci_read_config_dword(pdev, pos + PCI_REBAR_CAP, &cap);
+ 	cap = FIELD_GET(PCI_REBAR_CAP_SIZES, cap);
+ 
+-	/* Sapphire RX 5600 XT Pulse has an invalid cap dword for BAR 0 */
+-	if (pdev->vendor == PCI_VENDOR_ID_ATI && pdev->device == 0x731f &&
++	/*
++	 * Sapphire RX 5600 XT Pulse (0x731f) and some Navi 12 VBIOS images
++	 * (0x7360, e.g. 113-D3050100-06G) report an invalid cap dword (0x700)
++	 * for BAR 0 even though the hardware supports up to 8 GiB.
++	 */
++	if (pdev->vendor == PCI_VENDOR_ID_ATI &&
++	    (pdev->device == 0x731f || pdev->device == 0x7360) &&
+ 	    bar == 0 && cap == 0x700)
+ 		return 0x3f00;
+ 

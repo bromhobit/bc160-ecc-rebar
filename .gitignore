@@ -1,0 +1,25 @@
+# Build artifacts
+*.ko
+*.o
+*.mod
+*.mod.c
+*.mod.o
+*.cmd
+.*.cmd
+*.symvers
+Module.symvers
+modules.order
+.tmp_versions/
+*.o.ur-safe
+
+# Proprietary VBIOS dumps / binaries (never commit)
+*.rom
+*.rom.bak
+*.bin
+amdvbflash
+amdvbflash*
+
+# Logs & Python cache
+*.log
+__pycache__/
+*.pyc
