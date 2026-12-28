@@ -1,0 +1,12 @@
+[Unit]
+Description=Re-sync BC-160 (Navi 12) SMU pp_features after custom pp_table load
+After=systemd-udev-settle.service apply-navi12-pp-table.service lactd.service
+Wants=systemd-udev-settle.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/bc160-smu-fix
+RemainAfterExit=yes
+
+[Install]
+WantedBy=graphical.target

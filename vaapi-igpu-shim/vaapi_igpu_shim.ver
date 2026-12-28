@@ -1,0 +1,6 @@
+LIBAVUTIL_61 {
+    global:
+        av_hwdevice_ctx_create;
+    local:
+        *;
+};

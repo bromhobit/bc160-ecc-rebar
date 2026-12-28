@@ -1,6 +1,7 @@
 # Build artifacts
 *.ko
 *.o
+*.so
 *.mod
 *.mod.c
 *.mod.o
@@ -12,10 +13,11 @@ modules.order
 .tmp_versions/
 *.o.ur-safe
 
-# Proprietary VBIOS dumps / binaries (never commit)
+# Proprietary VBIOS / PowerPlay dumps & binaries (never commit)
 *.rom
 *.rom.bak
 *.bin
+*.pp_table
 amdvbflash
 amdvbflash*
 
